@@ -792,6 +792,51 @@ h2.section-title .acc { color: var(--accent); }
   flex-shrink: 0;
 }
 
+/* Proof block: simulated stress check */
+.proof {
+  width: 100%;
+  margin-top: 1px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.proof-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 16px;
+}
+.proof-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.proof-body {
+  font-size: 15px;
+  color: var(--body);
+  max-width: 620px;
+  line-height: 1.75;
+  margin-bottom: 24px;
+  text-wrap: pretty;
+}
+.proof-body strong { color: var(--white); font-weight: 500; }
+@media (max-width: 480px) {
+  .proof { padding: 32px 18px; }
+  .proof .btn-ghost { width: 100%; }
+}
+
 /* ══════════════════════════════════════════
    APPLICATIONS
 ══════════════════════════════════════════ */
@@ -1297,6 +1342,13 @@ footer {
       <div class="cap-item">Units stack and separate for different task configurations</div>
       <div class="cap-item">Operates in vacuum, radiation, extreme temperatures, and terrestrial hazard zones</div>
       <div class="cap-item">Hardware prototype validated with full kinematic and actuator simulation</div>
+    </div>
+
+    <div class="proof reveal" id="aedis-stress-check">
+      <span class="proof-tag">Simulated</span>
+      <h3 class="proof-title">Aedis stress check</h3>
+      <p class="proof-body">Aedis is the Lucent Robotics hexapod robot, a pod that stacks. I checked <strong>1.55 billion pose-and-load cases</strong> on its computer model in McCoy Studio. <strong>One pod holds at least 77 kg</strong> anywhere it can reach. The mast crane failed as designed, and the fixed version passes every case.</p>
+      <a class="btn-ghost" href="https://mccoy-app.umanahsystems.com/wiki?page=aedis-stress-check" target="_blank" rel="noopener">Read the full report</a>
     </div>
   </div>
 </section>
